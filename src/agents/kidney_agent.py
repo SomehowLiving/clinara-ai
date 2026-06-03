@@ -1,11 +1,9 @@
-import pickle
-
 import pandas as pd
 
 from src.agents.kidney_adapter import adapt_kidney_features
+from src.agents.model_fallbacks import bounded_score, load_pickle_model, risk_level
 
-with open("models/kidneyDiseasePrediction/kidney_disease_prediction_model.pkl", "rb") as f:
-    kidney_model = pickle.load(f)
+kidney_model = load_pickle_model("models/kidneyDiseasePrediction/kidney_disease_prediction_model.pkl")
 
 
 FEATURE_ORDER = [
@@ -64,15 +62,18 @@ FEATURE_MAP = {
 }
 
 
-def risk_level(score):
-    if score < 20:
-        return "Low"
-    elif score < 50:
-        return "Moderate"
-    elif score < 75:
-        return "High"
-    else:
-        return "Critical"
+def _fallback_kidney_score(input_data):
+    score = 4.0
+    score += max(0, input_data.get("age", 0) - 50) * 0.35
+    score += max(0, input_data.get("blood_pressure", 0) - 120) * 0.2
+    score += input_data.get("albumin", 0) * 8.0
+    score += max(0, input_data.get("blood_glucose_random", 0) - 120) * 0.08
+    score += max(0, input_data.get("blood_urea", 0) - 30) * 0.4
+    score += max(0, input_data.get("serum_creatinine", 0) - 1.2) * 18.0
+    score += 10 if input_data.get("hypertension") else 0
+    score += 8 if input_data.get("diabetes_mellitus") else 0
+    score += 6 if input_data.get("peda_edema") else 0
+    return bounded_score(score)
 
 
 def kidney_risk(patient_data):
@@ -99,14 +100,17 @@ def kidney_risk(patient_data):
 
     X = pd.DataFrame([input_data], columns=FEATURE_ORDER)
 
-    probas = kidney_model.predict_proba(X)[0]
-    classes = kidney_model.classes_
+    if kidney_model is None:
+        risk_score = _fallback_kidney_score(input_data)
+    else:
+        probas = kidney_model.predict_proba(X)[0]
+        classes = kidney_model.classes_
 
-    # In this dataset: 0 = CKD (disease), 1 = NOT CKD
-    disease_index = list(classes).index(0)
+        # In this dataset: 0 = CKD (disease), 1 = NOT CKD
+        disease_index = list(classes).index(0)
 
-    probability = probas[disease_index]
-    risk_score = float(round(probability * 100, 2))
+        probability = probas[disease_index]
+        risk_score = float(round(probability * 100, 2))
 
     return {
         "disease": "Kidney Disease",
