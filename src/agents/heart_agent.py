@@ -62,6 +62,7 @@ def _fallback_heart_score(encoded):
     score += encoded.get("st_slope_flat", 0) * 8.0
     return bounded_score(score)
 
+
 # Define Validation Schema (Pandera)
 # Validates the DataFrame going *into* the model
 HeartInputSchema = pa.DataFrameSchema(
