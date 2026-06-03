@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+
+# Virtual environments
+venv/
+.venv/
+
+# Streamlit
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large Media Files
+*.mp4
+*.mov
+*.avi
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+*.log
+
+# Generated Reports
+medical_reports_pdf/
+
+# Diagnostic Scripts
+scripts/ci_diagnostic.sh
+# Large Data & Models
+data/raw/
+data/uploads/
+models/**/*.pth
+models/**/*.pt
+notebooks/**/*.pth
+notebooks/**/*.pt
+*.pth
+*.pt
+*.pkl

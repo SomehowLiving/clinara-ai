@@ -1,0 +1,359 @@
+.brain-tumor-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  background-color: #FFFFFF;
+  min-height: 100vh;
+}
+
+.page-header {
+  text-align: left;
+  margin-bottom: 60px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #F0F6FE;
+  color: #000DB5;
+  border: 1px solid #E1EBF9;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: #000650;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #4A5568;
+  font-size: 1.15rem;
+  font-weight: 400;
+  max-width: 600px;
+}
+
+.trial-grid {
+  display: grid;
+  grid-template-columns: 480px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Benchling-Style Card Modules */
+.panel-card {
+  background: #F0F6FE/30;
+  border-radius: 24px;
+  padding: 40px;
+  border: 1px solid #E1EBF9;
+  box-shadow: 0 4px 20px rgba(0, 6, 80, 0.04);
+  background-color: #FFFFFF;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #F0F6FE;
+  padding-bottom: 24px;
+}
+
+.card-header h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #000650;
+  margin: 0;
+}
+
+.card-header .icon {
+  width: 32px;
+  height: 32px;
+  color: #000DB5;
+}
+
+/* Form Styles - High-Contrast Precision */
+.form-group {
+  margin-bottom: 28px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #000650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  background: #F0F6FE;
+  border: 1px solid #E1EBF9;
+  border-radius: 16px;
+  padding: 16px;
+  color: #000650;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #000DB5;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(0, 13, 181, 0.05);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Upload Dropzone - Clean Biotech Look */
+.upload-section {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.image-dropzone {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #F0F6FE;
+  border: 2px dashed #E1EBF9;
+  border-radius: 20px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.image-dropzone:hover {
+  border-color: #000DB5;
+  background: #FFFFFF;
+}
+
+.dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #4A5568;
+  padding: 40px;
+  text-align: center;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  color: #000DB5;
+  opacity: 0.8;
+}
+
+.file-hint {
+  font-size: 0.75rem;
+  margin-top: 12px;
+  opacity: 0.6;
+  font-weight: 600;
+}
+
+.preview-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.mri-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+
+/* Action Button - Primary Navy */
+.analyze-btn {
+  width: 100%;
+  background: #000DB5;
+  color: white;
+  border: none;
+  border-radius: 99px;
+  padding: 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 13, 181, 0.2);
+}
+
+.analyze-btn:hover:not(:disabled) {
+  background: #000990;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 13, 181, 0.3);
+}
+
+.analyze-btn:disabled {
+  background: #E1EBF9;
+  color: #718096;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Results Panel Styling */
+.diagnosis-report {
+  background: #FFFFFF;
+  border-radius: 32px;
+  padding: 48px;
+  border: 1px solid #E1EBF9;
+  box-shadow: 0 4px 30px rgba(0, 6, 80, 0.05);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.status-badge {
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-badge[data-level="Critical"] { background: #FFF5F5; color: #E53E3E; border: 1px solid #FED7D7; }
+.status-badge[data-level="Moderate"] { background: #FFFAF0; color: #B7791F; border: 1px solid #FEEBC8; }
+.status-badge[data-level="Low"] { background: #F0FFF4; color: #38A169; border: 1px solid #C6F6D5; }
+
+.diagnostic-card {
+  padding: 32px;
+  border-radius: 24px;
+  margin-bottom: 40px;
+  border: 1px solid #E1EBF9;
+  background: #F0F6FE/50;
+}
+
+.diagnostic-card.critical { border-left: 8px solid #E53E3E; background: #FFF5F5/30; }
+.diagnostic-card.healthy { border-left: 8px solid #38A169; background: #F0FFF4/30; }
+
+.card-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+
+.main-stat .label { display: block; font-size: 0.7rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.main-stat .value { font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 500; color: #000650; }
+
+.sub-stat { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.stat-box .label { display: block; font-size: 0.7rem; font-weight: 700; color: #718096; text-transform: uppercase; margin-bottom: 4px; }
+.stat-box .value { font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700; color: #000DB5; }
+
+.clinical-impression {
+  display: flex;
+  gap: 16px;
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #E1EBF9;
+  font-size: 1rem;
+  color: #4A5568;
+  line-height: 1.6;
+}
+
+.impression-icon { color: #000DB5; flex-shrink: 0; }
+
+.explainability-section {
+  margin-top: 60px;
+  padding-top: 48px;
+  border-top: 1px solid #F0F6FE;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  color: #000650;
+}
+
+.section-title h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.heatmap-comparison {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.heatmap-box {
+  background: #F0F6FE;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid #E1EBF9;
+  text-align: center;
+  padding: 10px;
+}
+
+.heatmap-box img { width: 100%; border-radius: 16px; aspect-ratio: 1; object-fit: cover; }
+.heatmap-box span { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; display: block; padding: 12px; color: #718096; font-weight: 700; text-transform: uppercase; }
+
+.explain-text p { font-size: 1.05rem; color: #4A5568; line-height: 1.7; margin: 0; }
+.explain-text strong { color: #000650; }
+
+/* Hybrid Intelligence Modules */
+.insight-card {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  border: 1px solid #E1EBF9;
+  transition: all 0.2s ease;
+}
+
+.insight-card:hover {
+  border-color: #000DB5;
+  box-shadow: 0 10px 30px rgba(0, 6, 80, 0.05);
+}
+
+.insight-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: #000DB5; }
+.insight-header h4 { font-family: 'Outfit', sans-serif; margin: 0; font-size: 1.25rem; font-weight: 500; }
+
+.finding-text { font-size: 1rem; margin-bottom: 12px; color: #000650; font-weight: 500; }
+.interpretation { font-size: 0.95rem; color: #4A5568; margin-bottom: 24px; line-height: 1.6; }
+
+.observations-list li { font-size: 0.95rem; color: #4A5568; padding-left: 28px; position: relative; margin-bottom: 12px; }
+.observations-list li::before { content: "→"; position: absolute; left: 0; color: #000DB5; font-weight: 900; }
+
+@media (max-width: 1200px) {
+  .trial-grid { grid-template-columns: 1fr; }
+  .heatmap-comparison { grid-template-columns: 1fr; }
+}
