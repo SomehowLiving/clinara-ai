@@ -26,6 +26,8 @@ Thumbs.db
 htmlcov/
 .pytest_cache/
 *.log
+*.db
+.runtime/
 
 # Generated Reports
 medical_reports_pdf/

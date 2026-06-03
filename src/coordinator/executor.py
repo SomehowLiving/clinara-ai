@@ -89,12 +89,15 @@ def run_selected_agents(patient):
     # 7. Aggregate overall risk
     # -------------------------------
     critical = [r["disease"] for r in individual_risks if r["risk_level"] == "Critical"]
+    high = [r["disease"] for r in individual_risks if r["risk_level"] == "High"]
     moderate = [r["disease"] for r in individual_risks if r["risk_level"] == "Moderate"]
 
     overall_score = round(sum(r["risk_score"] for r in individual_risks) / len(individual_risks), 2)
 
     if critical:
         level = "Critical"
+    elif high:
+        level = "High"
     elif moderate:
         level = "Moderate"
     else:
@@ -103,7 +106,7 @@ def run_selected_agents(patient):
     overall_risk = {
         "score": overall_score,
         "level": level,
-        "primary_concerns": critical if critical else moderate,
+        "primary_concerns": critical if critical else high if high else moderate,
     }
 
     # -------------------------------
